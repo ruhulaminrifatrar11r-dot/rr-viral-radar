@@ -1,0 +1,8 @@
+PHONE DEPLOYMENT CHECKLIST
+1) Keep your downloaded rr-viral-radar-backup.json safe.
+2) Upload index.html to repository root and replace the old index.html.
+3) Upload the backend folder (main.py, requirements.txt, render.yaml) and root render.yaml if prompted. Keep render.yaml at repository root; use the supplied root-level copy if present.
+4) For backend deployment, create a Render account, choose New > Blueprint, connect this GitHub repository, and deploy the rr-viral-radar-api service.
+5) In Render environment settings, set CORS_ORIGINS to your exact GitHub Pages origin, e.g. https://YOUR-USERNAME.github.io. Do not put an API key in frontend code.
+6) Copy the deployed service URL. Open RR Viral Radar > Settings & API, paste URL, tap Test Connection.
+7) Open Live Trends and tap Trend Collection.
