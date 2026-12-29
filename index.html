@@ -21,4 +21,16 @@ $('loadTrends').onclick=async()=>{if(!api){page('settings');$('apiMsg').textCont
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify({topics,competitors,research,performances,exported:new Date().toISOString()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rr-viral-radar-v1-backup.json';a.click();URL.revokeObjectURL(a.href)};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.topics)||!Array.isArray(d.competitors))throw Error();topics=d.topics;competitors=d.competitors;research=d.research||[];performances=d.performances||[];save('topics',topics);save('competitors',competitors);save('research',research);save('performances',performances);render();alert('Backup imported successfully')}catch(e){alert('Backup file সঠিক নয়')}};
 // migrate old prototype keys without overwriting new data
 for(const k of ['topics','competitors','research','performances']){if(!localStorage.getItem('rr_'+k)&&localStorage.getItem('rr_'+k.replace(/s$/,''))){try{let old=JSON.parse(localStorage.getItem('rr_'+k.replace(/s$/,'')));if(Array.isArray(old)){save(k,old);if(k==='topics')topics=old}}catch{}}}render();
-</script></body></html>
+if(api){
+  fetch(api+'/api/health')
+    .then(async r=>{
+      const d=await r.json();
+      if(r.ok){
+        $('apiStatus').textContent='API CONNECTED';
+        $('apiMsg').textContent='Connected: '+(d.version||'Backend online');
+      }
+    })
+    .catch(()=>{
+      $('apiStatus').textContent='LOCAL MODE';
+    });
+}</script></body></html>
