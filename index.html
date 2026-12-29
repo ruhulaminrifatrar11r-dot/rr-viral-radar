@@ -33,4 +33,25 @@ if(api){
     .catch(()=>{
       $('apiStatus').textContent='LOCAL MODE';
     });
+}async function calculateAIScore(topic) {
+  const api = localStorage.getItem("rr_api_url");
+
+  if (!api) {
+    alert("Backend API URL সেট করা নেই!");
+    return;
+  }
+
+  const response = await fetch(api + "/api/score", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(topic)
+  });
+
+  if (!response.ok) {
+    throw new Error("Scoring API failed");
+  }
+
+  return await response.json();
 }</script></body></html>
